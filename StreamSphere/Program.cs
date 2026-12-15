@@ -130,3 +130,5 @@
 
     }
 }
+
+//Data Source=LAPTOP-57F32K6J Database = StreamSphereDB;Integrated Security=True;Encrypt=True;Trust Server Certificate=True;
