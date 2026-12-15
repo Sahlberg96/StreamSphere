@@ -1,4 +1,6 @@
-﻿namespace StreamSphere
+﻿using StreamSphere.Data;
+
+namespace StreamSphere
 {
     internal class Program
     {
@@ -12,7 +14,7 @@
             Console.WriteLine("3. Search Actors");
             Console.WriteLine("4. End Program");
 
-            
+
 
             bool isRunning = true;
 
@@ -39,13 +41,33 @@
                 }
             }
 
+            using StreamSphereDB context = new StreamSphereDB();
+
+            var allTitels = context.Libraries.ToList();
+
+            foreach (var title in allTitels)
+            {
+                Console.WriteLine(title.Title);
+            }
+
+            var allTitels2 = context.Libraries.Where(t => t.TypeId == 2).ToList();
+
+            foreach (var title in allTitels2)
+            {
+                Console.WriteLine(title.Title);
+            }
+
         }
         public static void MovieMenu()
         {
+            using StreamSphereDB context = new StreamSphereDB();
+
+            var allMovies = context.Libraries.ToList();
+
             Console.WriteLine("\n--- Movie Menu ---");
             Console.WriteLine("1. Show all movies");
             Console.WriteLine("2. Search movie by title");
-            Console.WriteLine("3. Search movie by release year");
+            Console.WriteLine("3. Order movies by release year");
             Console.WriteLine("4. Back to main menu");
 
             string input = Console.ReadLine();
@@ -53,12 +75,15 @@
             switch (input)
             {
                 case "1":
-                    // Show all movies
+                    allMovies = context.Libraries.Where(t => t.TypeId == 1).ToList();
                     break;
                 case "2":
+                    Console.WriteLine("Write the name of a movie");
+                    allMovies = context.Libraries.Where(t => t.Title == Console.ReadLine()).ToList();
                     // Search by title
                     break;
                 case "3":
+                    allMovies = context.Libraries.OrderBy(t => t.ReleaseYear).ToList();
                     // Search by release year
                     break;
                 case "4":
