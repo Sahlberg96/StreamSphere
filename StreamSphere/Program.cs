@@ -48,7 +48,7 @@ namespace StreamSphere
                 switch (input)
                 {
                     case "1":
-                        MovieMenu(allMovies);
+                        MovieMenu();
                         break;
                     case "2":
                         SerieMenu();
@@ -64,19 +64,18 @@ namespace StreamSphere
                         break;
                 }
 
-                foreach (var movie in allMovies)
-                {
-                    Console.WriteLine(movie.Title);
-                }
             }
         }
 
 
-        public static void MovieMenu(List<Library> allMovies)
+        public static void MovieMenu()
         {
             using StreamSphereDB context = new StreamSphereDB();
 
-            allMovies = context.Libraries.ToList();
+
+            //List<Library> allMovies = context.Libraries.ToList();
+            List<Library>? allMovies = null;
+
 
             Console.WriteLine("\n--- Movie Menu ---");
             Console.WriteLine("1. Show all movies");
@@ -101,12 +100,13 @@ namespace StreamSphere
                     // Search by release year
                     break;
                 case "4":
-                    StartMenu();
                     return;
                 default:
                     Console.WriteLine("Incorrect option");
                     break;
             }
+
+            ShowAllMovies(allMovies);
         }
             
         private static void SerieMenu()
@@ -117,6 +117,8 @@ namespace StreamSphere
             Console.WriteLine("3. Search series by release year");
             Console.WriteLine("4. Back to main menu");
 
+            List<Library>? allMovies = null;
+
             string input = Console.ReadLine();
 
             switch (input)
@@ -136,6 +138,8 @@ namespace StreamSphere
                     Console.WriteLine("Incorrect option");
                     break;
             }
+
+            ShowAllMovies(allMovies);
         }
 
         private static void ActorMenu()
@@ -145,6 +149,8 @@ namespace StreamSphere
             Console.WriteLine("2. Search actor by name");
             Console.WriteLine("3. Back to main menu");
 
+            List<Library>? allMovies = null;
+
             string input = Console.ReadLine();
 
             switch (input)
@@ -165,10 +171,15 @@ namespace StreamSphere
                     break;
             }
 
+            ShowAllMovies(allMovies);
+
         }
 
-        public static void ShowAllMovies(List<Library> allMovies)
+        public static void ShowAllMovies(List<Library>? allMovies)
         {
+            if (allMovies is null)
+                return;
+
             foreach (var movie in allMovies)
             {
                 Console.WriteLine($"Title: {movie.Title}, Category: {movie.Category}, Type: {movie.Type}, Release Year: {movie.ReleaseYear}");
