@@ -1,4 +1,5 @@
 ﻿using StreamSphere.Data;
+using StreamSphere.Models;
 
 namespace StreamSphere
 {
@@ -6,6 +7,29 @@ namespace StreamSphere
     {
         static void Main(string[] args)
         {
+            StartMenu();
+
+            //using StreamSphereDB context = new StreamSphereDB();
+
+            //var allTitels = context.Libraries.ToList();
+
+            //foreach (var title in allTitels)
+            //{
+            //    Console.WriteLine(title.Title);
+            //}
+
+            //var allTitels2 = context.Libraries.Where(t => t.TypeId == 2).ToList();
+
+            //foreach (var title in allTitels2)
+            //{
+            //    Console.WriteLine(title.Title);
+            //}
+
+        }
+
+        public static void StartMenu()
+        {
+            List<Library> allMovies = new List<Library>(); 
             Console.WriteLine("Hello! Welcome to our Library. \n" +
                 "Plese select what you want to see by pressing the correct menu number");
 
@@ -24,7 +48,7 @@ namespace StreamSphere
                 switch (input)
                 {
                     case "1":
-                        MovieMenu();
+                        MovieMenu(allMovies);
                         break;
                     case "2":
                         SerieMenu();
@@ -39,30 +63,20 @@ namespace StreamSphere
                         Console.WriteLine("incorrect option");
                         break;
                 }
+
+                foreach (var movie in allMovies)
+                {
+                    Console.WriteLine(movie.Title);
+                }
             }
-
-            using StreamSphereDB context = new StreamSphereDB();
-
-            var allTitels = context.Libraries.ToList();
-
-            foreach (var title in allTitels)
-            {
-                Console.WriteLine(title.Title);
-            }
-
-            var allTitels2 = context.Libraries.Where(t => t.TypeId == 2).ToList();
-
-            foreach (var title in allTitels2)
-            {
-                Console.WriteLine(title.Title);
-            }
-
         }
-        public static void MovieMenu()
+
+
+        public static void MovieMenu(List<Library> allMovies)
         {
             using StreamSphereDB context = new StreamSphereDB();
 
-            var allMovies = context.Libraries.ToList();
+            allMovies = context.Libraries.ToList();
 
             Console.WriteLine("\n--- Movie Menu ---");
             Console.WriteLine("1. Show all movies");
@@ -87,6 +101,7 @@ namespace StreamSphere
                     // Search by release year
                     break;
                 case "4":
+                    StartMenu();
                     return;
                 default:
                     Console.WriteLine("Incorrect option");
@@ -152,8 +167,16 @@ namespace StreamSphere
 
         }
 
+        public static void ShowAllMovies(List<Library> allMovies)
+        {
+            foreach (var movie in allMovies)
+            {
+                Console.WriteLine($"Title: {movie.Title}, Category: {movie.Category}, Type: {movie.Type}, Release Year: {movie.ReleaseYear}");
+            }
+        }
+
 
     }
 }
 
-//Data Source=LAPTOP-57F32K6J Database = StreamSphereDB;Integrated Security=True;Encrypt=True;Trust Server Certificate=True;
+//Data Source=DANNESDATOR; Database=StreamSphereDB ;Integrated Security=True;Encrypt=True;Trust Server Certificate=True;
